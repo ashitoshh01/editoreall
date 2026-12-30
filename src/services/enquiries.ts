@@ -1,5 +1,3 @@
-import { httpsCallable } from 'firebase/functions';
-import { getFirebaseFunctions, isFirebaseConfigured } from '@/lib/firebase/client';
 import type { EnquirySubmissionInput } from '@shared/schemas';
 
 export interface SubmitEnquiryResponse {
@@ -16,27 +14,33 @@ export function generateIdempotencyKey(): string {
 }
 
 /**
- * Calls the server-side `submitEnquiry` callable Cloud Function v2.
- * Never writes directly to Firestore from the browser and never fakes success.
+ * Submits the project enquiry to the Vercel Serverless Function `/api/submit-enquiry`,
+ * which validates the payload and delivers it directly via Resend.
  */
 export async function submitEnquiryRequest(
   payload: EnquirySubmissionInput
 ): Promise<SubmitEnquiryResponse> {
-  if (!isFirebaseConfigured) {
+  const response = await fetch('/api/submit-enquiry', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(payload),
+  });
+
+  const data = (await response.json().catch(() => null)) as
+    | (Partial<SubmitEnquiryResponse> & { error?: string })
+    | null;
+
+  if (!response.ok || !data?.success || !data?.referenceId) {
     throw new Error(
-      'Firebase is not configured. Please check the environment variables and try again.'
+      data?.error || 'Unable to send your enquiry right now. Please try again shortly.'
     );
   }
 
-  const functions = getFirebaseFunctions();
-  const callable = httpsCallable<EnquirySubmissionInput, SubmitEnquiryResponse>(
-    functions,
-    'submitEnquiry'
-  );
-
-  const response = await callable(payload);
-  if (!response.data?.success || !response.data?.referenceId) {
-    throw new Error('We could not confirm your enquiry submission. Please try again.');
-  }
-  return response.data;
+  return {
+    success: true,
+    referenceId: data.referenceId,
+    duplicate: data.duplicate,
+  };
 }
