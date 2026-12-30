@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+functions/node_modules/
+
+# Build output
+dist/
+functions/lib/
+*.tsbuildinfo
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+functions/.secret.local
+serviceAccountKey*.json
+*-firebase-adminsdk-*.json
+
+# Firebase local artifacts
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+pubsub-debug.log
+.firebaserc
+
+# Testing artifacts
+coverage/
+playwright-report/
+test-results/
+
+# OS / Editor
+.DS_Store
+*.swp
+.vscode/
+.idea/
