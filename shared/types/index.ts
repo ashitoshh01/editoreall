@@ -28,6 +28,13 @@ export interface EnquiryNote {
   createdAt: string;
 }
 
+export interface EnquiryTask {
+  id: string;
+  title: string;
+  done: boolean;
+  createdAt: string;
+}
+
 export interface EnquiryRecord {
   id: string;
   referenceId: string;
@@ -47,6 +54,9 @@ export interface EnquiryRecord {
   videoDuration: string;
   budget: string;
   currency: string;
+  freeBudget?: boolean;
+  budgetTier?: 'free' | 'good' | 'standard' | 'low';
+  budgetTierLabel?: string;
   deadline: string;
   referenceUrls: string[];
   footageAvailability: string;
@@ -56,9 +66,13 @@ export interface EnquiryRecord {
   status: EnquiryStatus;
   priority: EnquiryPriority;
   assignedTo: string;
+  tasks: EnquiryTask[];
+  notesCount?: number;
+  lastNotePreview?: string;
   source: string;
   createdAt: string;
   updatedAt: string;
+  completedAt: string | null;
   archivedAt: string | null;
 }
 
@@ -134,7 +148,7 @@ export interface NotificationQueueEntry {
   referenceId: string;
   recipientType: 'admin' | 'client';
   recipientEmail: string;
-  status: 'pending' | 'sent' | 'failed' | 'unconfigured';
+  status: 'pending' | 'sent' | 'failed' | 'unconfigured' | 'skipped-low-budget';
   attempts: number;
   lastError: string;
   createdAt: string;

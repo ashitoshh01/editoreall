@@ -20,6 +20,7 @@ import { FinalCtaSection } from '@/sections/Contact/FinalCtaSection';
 import { FooterSection } from '@/sections/Footer/FooterSection';
 import { VideoModal } from '@/components/common/VideoModal';
 import { PrivacyModal } from '@/components/common/PrivacyModal';
+import { StartProjectSpotlight } from '@/components/common/StartProjectSpotlight';
 import { EnquiryDrawer } from '@/components/enquiries/EnquiryDrawer';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -171,6 +172,11 @@ export function HomePage() {
         onClose={() => setPrivacyOpen(false)}
         contactEmail={settings.publicEmail}
         retentionNotice={settings.privacyRetentionNotice}
+      />
+
+      <StartProjectSpotlight
+        onStartProject={() => openEnquiry()}
+        suppress={enquiryOpen || privacyOpen || videoModalState.open}
       />
     </div>
   );

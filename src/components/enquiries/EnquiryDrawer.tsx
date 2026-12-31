@@ -66,6 +66,7 @@ export function EnquiryDrawer({
       deliverables: '',
       videoDuration: '',
       budget: '',
+      freeBudget: false,
       currency: 'INR',
       deadline: '',
       referenceUrlsRaw: '',
@@ -80,8 +81,17 @@ export function EnquiryDrawer({
   const selectedTypes = watch('projectTypes') ?? [];
   const whatsappValue = watch('whatsapp') ?? '';
   const phoneValue = watch('phone') ?? '';
+  const freeBudget = watch('freeBudget') ?? false;
+  const budgetValue = watch('budget') ?? '';
+  const currencyValue = watch('currency') ?? 'INR';
   const phoneMatchesWhatsapp =
     Boolean(whatsappValue.trim()) && phoneValue.trim() === whatsappValue.trim();
+
+  const numericSliderValue = (() => {
+    const num = Number(budgetValue.replace(/[^0-9.]/g, ''));
+    if (!Number.isFinite(num) || num <= 0) return 5000;
+    return Math.min(25000, Math.max(500, num));
+  })();
 
   useEffect(() => {
     if (!open) return;
@@ -417,6 +427,141 @@ export function EnquiryDrawer({
                 )}
               </div>
 
+              {/* 4. Project budget with range slider & Free budget toggle */}
+              <fieldset className="space-y-3 border border-[#080808]/12 p-4 bg-[#FAF4EE]">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <legend className="text-xs font-semibold uppercase tracking-[0.06em] text-[#080808]">
+                    Estimated budget
+                  </legend>
+                  <button
+                    type="button"
+                    aria-pressed={freeBudget}
+                    onClick={() => {
+                      const next = !freeBudget;
+                      setValue('freeBudget', next, { shouldDirty: true });
+                      if (next) {
+                        setValue('budget', 'Free budget (no limit)', { shouldDirty: true });
+                      } else {
+                        setValue('budget', '', { shouldDirty: true });
+                      }
+                    }}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold border transition-colors cursor-pointer rounded-none ${
+                      freeBudget
+                        ? 'bg-[#FE2806] text-white border-[#FE2806]'
+                        : 'bg-white text-[#080808] border-[#080808]/25 hover:border-[#FE2806] hover:text-[#FE2806]'
+                    }`}
+                  >
+                    {freeBudget && <Check className="h-3 w-3" />}
+                    <span>Free budget</span>
+                  </button>
+                </div>
+
+                {/* Range slider (disabled when Free budget is active) */}
+                <div className={freeBudget ? 'opacity-45 pointer-events-none select-none' : ''}>
+                  <div className="flex items-center justify-between text-[11px] font-medium text-[#454545] mb-1">
+                    <span>Budget range</span>
+                    <span className="font-mono font-semibold text-[#080808]">
+                      {freeBudget
+                        ? 'Disabled (Free budget)'
+                        : budgetValue.trim()
+                          ? `${budgetValue} ${currencyValue}`
+                          : 'Slide or type amount'}
+                    </span>
+                  </div>
+                  <input
+                    id="enq-budget-range"
+                    type="range"
+                    aria-label="Budget range slider"
+                    min={500}
+                    max={25000}
+                    step={500}
+                    disabled={freeBudget}
+                    value={numericSliderValue}
+                    onChange={(e) =>
+                      setValue('budget', e.target.value, { shouldDirty: true, shouldValidate: true })
+                    }
+                    className="w-full accent-[#FE2806] cursor-pointer disabled:cursor-not-allowed"
+                  />
+                  <div className="flex justify-between text-[10px] text-[#6E6A66] mt-0.5 tabular-nums">
+                    <span>500</span>
+                    <span>2,000</span>
+                    <span>5,000</span>
+                    <span>15,000</span>
+                    <span>25,000+</span>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div className="sm:col-span-2">
+                    <label htmlFor="enq-budget" className="block text-[11px] font-medium text-[#454545] mb-1">
+                      Amount or custom note
+                    </label>
+                    <input
+                      id="enq-budget"
+                      type="text"
+                      disabled={freeBudget}
+                      placeholder={
+                        freeBudget
+                          ? 'Free budget selected — no cap'
+                          : 'e.g. 5000, 10000+, or Custom / Flexible'
+                      }
+                      className={`${inputClass} disabled:bg-black/5 disabled:text-[#6E6A66] disabled:cursor-not-allowed`}
+                      {...register('budget')}
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="enq-currency" className="block text-[11px] font-medium text-[#454545] mb-1">
+                      Currency
+                    </label>
+                    <select
+                      id="enq-currency"
+                      disabled={freeBudget}
+                      className={`${inputClass} disabled:bg-black/5 disabled:text-[#6E6A66] disabled:cursor-not-allowed`}
+                      {...register('currency')}
+                    >
+                      {CURRENCIES.map((c) => (
+                        <option key={c} value={c}>
+                          {c}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                {!freeBudget && (
+                  <div className="flex flex-wrap gap-1.5 pt-0.5">
+                    {[
+                      { label: '≤ 2,000', value: '2000' },
+                      { label: '3,500', value: '3500' },
+                      { label: '5,000+', value: '5000' },
+                      { label: '10,000+', value: '10000' },
+                      { label: 'Custom / Discuss', value: 'Custom / Discuss later' },
+                    ].map((preset) => (
+                      <button
+                        key={preset.label}
+                        type="button"
+                        onClick={() =>
+                          setValue('budget', preset.value, { shouldDirty: true, shouldValidate: true })
+                        }
+                        className={`text-[11px] font-medium border px-2 py-0.5 transition-colors cursor-pointer rounded-none ${
+                          budgetValue === preset.value
+                            ? 'bg-[#080808] text-white border-[#080808]'
+                            : 'bg-white text-[#454545] border-[#080808]/20 hover:border-[#080808]'
+                        }`}
+                      >
+                        {preset.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {freeBudget && (
+                  <p className="text-[11px] font-medium text-[#FE2806]">
+                    Free budget selected — range disabled. Your enquiry will receive highest priority.
+                  </p>
+                )}
+              </fieldset>
+
               {/* Expandable optional details */}
               <div className="border-t border-[#080808]/12 pt-4">
                 <button
@@ -509,33 +654,6 @@ export function EnquiryDrawer({
                           className={inputClass}
                           {...register('deliverables')}
                         />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                      <div className="sm:col-span-2">
-                        <label htmlFor="enq-budget" className={labelClass}>
-                          Estimated budget
-                        </label>
-                        <input
-                          id="enq-budget"
-                          type="text"
-                          placeholder="Amount, range, flexible, or discuss later"
-                          className={inputClass}
-                          {...register('budget')}
-                        />
-                      </div>
-                      <div>
-                        <label htmlFor="enq-currency" className={labelClass}>
-                          Currency
-                        </label>
-                        <select id="enq-currency" className={inputClass} {...register('currency')}>
-                          {CURRENCIES.map((c) => (
-                            <option key={c} value={c}>
-                              {c}
-                            </option>
-                          ))}
-                        </select>
                       </div>
                     </div>
 

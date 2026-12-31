@@ -3,17 +3,16 @@ import { Navigate, useNavigate } from 'react-router-dom';
 import { Loader2, Lock } from 'lucide-react';
 import { BrandLogo } from '@/components/common/BrandLogo';
 import { useAuth } from '@/features/auth/AuthContext';
-import { isFirebaseConfigured } from '@/lib/firebase/client';
 
 export function AdminLoginPage() {
-  const { user, isAdmin, loading, signIn } = useAuth();
+  const { isAdmin, loading, authConfigured, signIn } = useAuth();
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  if (!loading && user && isAdmin) {
+  if (!loading && isAdmin) {
     return <Navigate to="/admin" replace />;
   }
 
@@ -41,13 +40,18 @@ export function AdminLoginPage() {
         <BrandLogo />
         <div className="mt-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#FE2806]">
           <Lock className="h-3.5 w-3.5" />
-          <span>Private Admin Access</span>
+          <span>Private Admin Portal</span>
         </div>
         <h1 className="mt-1.5 text-2xl font-medium tracking-[-0.03em]">Sign in</h1>
+        <p className="mt-1.5 text-xs text-[#6E6A66]">
+          Manage incoming enquiries, pending client edits, comments, and completed projects.
+        </p>
 
-        {!isFirebaseConfigured && (
+        {!authConfigured && (
           <div className="mt-4 border-l-2 border-[#FE2806] bg-[#FE2806]/8 p-3 text-xs text-[#080808]">
-            Firebase Web configuration is missing. Configure VITE_FIREBASE_* environment variables.
+            Set <code className="font-mono">ADMIN_EMAIL</code> and{' '}
+            <code className="font-mono">ADMIN_PASSWORD</code> in Vercel Environment Variables to
+            enable sign in.
           </div>
         )}
 
@@ -99,7 +103,7 @@ export function AdminLoginPage() {
 
           <button
             type="submit"
-            disabled={submitting || !isFirebaseConfigured}
+            disabled={submitting}
             className="flex w-full items-center justify-center gap-2 bg-[#080808] hover:bg-[#FE2806] disabled:opacity-60 text-white py-3 text-sm font-medium transition-colors cursor-pointer"
           >
             {submitting && <Loader2 className="h-4 w-4 animate-spin" />}

@@ -44,7 +44,7 @@ export function Header({ onStartProject }: HeaderProps) {
           : 'bg-[#FDF8F4] border-b border-transparent'
       }`}
     >
-      <div className="flex w-full items-center justify-between pl-[var(--gutter-page)] pr-[var(--gutter-page)] h-[58px] sm:h-[64px]">
+      <div className="flex w-full items-center justify-between pl-[var(--gutter-page)] pr-[var(--gutter-page)] h-[52px] sm:h-[58px]">
         <BrandLogo onClick={scrollToTop} />
 
         {/* Desktop navigation matching approved reference */}
@@ -54,7 +54,7 @@ export function Header({ onStartProject }: HeaderProps) {
               key={item.href}
               type="button"
               onClick={() => handleNavClick(item.href)}
-              className="text-[1rem] font-medium tracking-[-0.015em] text-[#080808] hover:text-[#FE2806] transition-colors cursor-pointer bg-transparent border-0 p-0"
+              className="text-[0.95rem] font-medium tracking-[-0.015em] text-[#080808] hover:text-[#FE2806] transition-colors cursor-pointer bg-transparent border-0 p-0"
             >
               {item.label}
             </button>
@@ -62,11 +62,12 @@ export function Header({ onStartProject }: HeaderProps) {
 
           <button
             type="button"
+            data-spotlight-cta="true"
             onClick={onStartProject}
-            className="group inline-flex items-center gap-1.5 bg-[#FE2806] hover:bg-[#E02204] text-white px-5 py-2.5 text-[1rem] font-medium tracking-[-0.015em] rounded-none transition-colors cursor-pointer whitespace-nowrap"
+            className="group relative inline-flex items-center gap-1.5 bg-[#FE2806] hover:bg-[#E02204] text-white px-4.5 py-2 text-[0.95rem] font-medium tracking-[-0.015em] rounded-none transition-colors cursor-pointer whitespace-nowrap"
           >
             <span>Start a project</span>
-            <ArrowUpRight className="h-[17px] w-[17px] stroke-[2] arrow-ne" />
+            <ArrowUpRight className="h-[16px] w-[16px] stroke-[2] arrow-ne" />
           </button>
         </nav>
 
@@ -74,11 +75,12 @@ export function Header({ onStartProject }: HeaderProps) {
         <div className="flex md:hidden items-center gap-2">
           <button
             type="button"
+            data-spotlight-cta="true"
             onClick={() => {
               setMobileOpen(false);
               onStartProject();
             }}
-            className="inline-flex items-center gap-1 bg-[#FE2806] hover:bg-[#E02204] text-white px-3 py-2 text-[0.875rem] font-medium rounded-none transition-colors cursor-pointer whitespace-nowrap"
+            className="relative inline-flex items-center gap-1 bg-[#FE2806] hover:bg-[#E02204] text-white px-3 py-1.5 text-[0.85rem] font-medium rounded-none transition-colors cursor-pointer whitespace-nowrap"
           >
             <span>Start a project</span>
             <ArrowUpRight className="h-3.5 w-3.5 stroke-[2]" />

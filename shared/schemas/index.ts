@@ -108,6 +108,7 @@ export const enquirySubmissionSchema = z
     deliverables: optionalTrimmed(300),
     videoDuration: optionalTrimmed(160),
     budget: optionalTrimmed(120),
+    freeBudget: z.boolean().optional().default(false),
     currency: z.enum(CURRENCIES).optional().default('INR'),
     deadline: optionalTrimmed(120),
     referenceUrlsRaw: optionalTrimmed(2000),
@@ -176,6 +177,18 @@ export const updateEnquiryStatusSchema = z.object({
 export const updateEnquiryNoteSchema = z.object({
   enquiryId: z.string().trim().min(1).max(120),
   body: z.string().trim().min(1, 'Note cannot be empty').max(3000),
+});
+
+export const enquiryTaskSchema = z.object({
+  id: z.string().trim().min(1).max(80),
+  title: z.string().trim().min(1).max(200),
+  done: z.boolean(),
+  createdAt: z.string().trim().max(60),
+});
+
+export const updateEnquiryTasksSchema = z.object({
+  enquiryId: z.string().trim().min(1).max(120),
+  tasks: z.array(enquiryTaskSchema).max(50),
 });
 
 export const archiveEnquirySchema = z.object({

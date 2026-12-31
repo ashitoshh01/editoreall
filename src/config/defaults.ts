@@ -17,7 +17,7 @@ export const DEFAULT_PUBLIC_SETTINGS: PublicWebsiteSettings = {
   showreelPosterUrl: preview3D,
   showreelLabel: 'Studio reel',
   aboutHeading: 'Behind Editoreall.',
-  aboutBody: `Hi, I'm Ashitosh Lavhate, the creative mind behind Editoreall.
+  aboutBody: `Hi, I'm Raj Shinde, the creative mind behind Editoreall.
 
 I work across video editing, 3D animation and motion design to turn ideas into visual experiences. From a single photograph to an entire 3D environment, every project begins with understanding the story behind it.
 
