@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /admin
 
-Sitemap: https://editoreall.vercel.app/sitemap.xml
+Sitemap: https://editoreall.cv/sitemap.xml

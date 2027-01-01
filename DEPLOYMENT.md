@@ -14,7 +14,7 @@
 3. **Firestore Database**: Create database in `asia-south1` (or your chosen region matching `VITE_FIREBASE_FUNCTIONS_REGION`).
 4. **Storage**: Enable Cloud Storage for Firebase.
 5. **App Check**: Register your web app with **reCAPTCHA Enterprise**, copy the public site key into `VITE_FIREBASE_APP_CHECK_SITE_KEY`, and enforce App Check on Functions, Firestore, and Storage once live testing confirms tokens succeed.
-6. **Authorized Domains**: Add `editoreall.vercel.app` and your Firebase Hosting domains under Authentication → Settings → Authorized domains.
+6. **Authorized Domains**: Add `editoreall.cv`, `www.editoreall.cv`, `editoreall.vercel.app`, and your Firebase Hosting domains under Authentication → Settings → Authorized domains.
 7. **Budget Alerts**: Set monthly billing budget alerts in Google Cloud Console before production traffic.
 
 ## 3. Configure Server-Side Secrets

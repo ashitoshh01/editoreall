@@ -31,7 +31,7 @@ At Editoreall, we collaborate with artists, creators, brands and businesses to c
   seoTitle: 'Editoreall | Video Editing, 3D Animation & Motion Design',
   seoDescription:
     'Editoreall is a creative studio specializing in professional video editing, 3D animation, music visuals, motion graphics and custom visual storytelling.',
-  canonicalUrl: import.meta.env.VITE_SITE_URL || 'https://editoreall.vercel.app/',
+  canonicalUrl: import.meta.env.VITE_SITE_URL || 'https://editoreall.cv/',
   privacyRetentionNotice:
     'Contact details and project briefs submitted through Editoreall are stored securely in Firebase Cloud Firestore solely to review and respond to your enquiry. You may request deletion of your enquiry at any time by contacting us.',
   updatedAt: '',
